@@ -1,8 +1,10 @@
 # 🔭 Silver Spring Observatory
 
-A modern, beautiful astronomy portfolio website showcasing deep sky astrophotography by Ken Levin. This is a complete rebuild of [silverspringastro.com](https://silverspringastro.com) with a modern tech stack and enhanced user experience.
+**Client project, in production at [silverspringastro.com](https://www.silverspringastro.com).** I rebuilt astrophotographer Ken Levin's website from scratch and have maintained it with him since December 2025: a new design that keeps all of his original images and capture details, a Supabase admin page where he manages his own photos, scheduled photo backups, the visitor analytics from his old site, and the changes he asks for along the way.
 
-![Next.js](https://img.shields.io/badge/Next.js-15-black?style=flat-square&logo=next.js)
+![The Galaxies gallery on silverspringastro.com](docs/screenshot.jpg)
+
+![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=flat-square&logo=typescript)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38B2AC?style=flat-square&logo=tailwind-css)
 
@@ -42,11 +44,12 @@ A modern, beautiful astronomy portfolio website showcasing deep sky astrophotogr
 
 ## 🏗️ Tech Stack
 
-- **Framework:** [Next.js 15](https://nextjs.org/) (App Router)
+- **Framework:** [Next.js 16](https://nextjs.org/) (App Router)
 - **Language:** [TypeScript](https://www.typescriptlang.org/)
 - **Styling:** [Tailwind CSS 4](https://tailwindcss.com/)
+- **Backend:** [Supabase](https://supabase.com/) (auth, photo storage, the admin page)
 - **Image Optimization:** Next/Image with lazy loading
-- **Deployment:** Static Site Generation (SSG) ready
+- **Hosting:** Vercel, on the client's domain, with a scheduled GitHub Actions backup of uploaded photos
 
 ## 📁 Project Structure
 
@@ -107,8 +110,8 @@ silverspringastro-2/
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/silverspringastro-2.git
-cd silverspringastro-2
+git clone https://github.com/AdirBuskila/silverspringastro.git
+cd silverspringastro
 
 # Install dependencies
 npm install
@@ -167,7 +170,7 @@ This rebuild follows these principles:
 
 ## 📜 About Ken Levin
 
-Ken Levin (b. 1953) is a physicist working in infrared optics and sensors for medicine, aerospace, and astronomy. He operates multiple private observatories and has an asteroid named after him: **(99862) "Kenlevin"** = 2002 OD2.
+Ken Levin (b. 1953) is a physicist working in infrared optics and sensors for medicine, aerospace, and astronomy. He operates multiple private observatories and has an asteroid named after him: **(99862) "Kenlevin"** = 2002 OD25.
 
 ## 📄 License
 
@@ -177,7 +180,7 @@ The website code is available for reference and learning purposes.
 
 ## 🔗 Links
 
-- **Original Site:** [silverspringastro.com](https://silverspringastro.com)
+- **Live site:** [silverspringastro.com](https://www.silverspringastro.com)
 - **Sierra Remote Observatories:** [sierraremote.com](https://sierraremote.com)
 - **Contact:** Klevin@aol.com
 
