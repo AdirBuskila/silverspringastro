@@ -19,6 +19,7 @@ export const ASTRONOMY_SECTIONS = [
   { value: 'asteroids', label: 'Asteroids' },
   { value: 'minor-planets', label: 'Minor Planets' },
   { value: 'exoplanets', label: 'Exoplanets' },
+  { value: 'oklahoma', label: 'Oklahoma Observatory' },
 ];
 
 export function astronomySectionLabel(category: string): string {

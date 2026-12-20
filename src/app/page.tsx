@@ -57,7 +57,8 @@ export default async function HomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          {/* 3 across on larger screens; on phones an odd last card fills the row */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 [&>*:last-child:nth-child(odd)]:col-span-2 sm:[&>*:last-child:nth-child(odd)]:col-span-1">
             {categoryCounts.map(({ category, count }) => (
               <CategoryCard
                 key={category.slug}

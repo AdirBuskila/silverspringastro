@@ -15,7 +15,8 @@ export type Category =
   | 'supernovae'
   | 'asteroids'
   | 'minor-planets'
-  | 'exoplanets';
+  | 'exoplanets'
+  | 'oklahoma';
 
 // Observatory codes used throughout the original site
 export type ObservatoryCode = 'H85' | 'BBO' | 'SRO' | 'G53' | 'TAS' | 'None';

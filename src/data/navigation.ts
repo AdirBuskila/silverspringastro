@@ -16,6 +16,7 @@ export const mainNavigation: NavItem[] = [
   { label: 'Asteroids', href: '/asteroids' },
   { label: 'Minor Planets', href: '/minor-planets' },
   { label: 'Exoplanets', href: '/exoplanets' },
+  { label: 'Oklahoma', href: '/oklahoma' },
 ];
 
 export const secondaryNavigation: NavItem[] = [

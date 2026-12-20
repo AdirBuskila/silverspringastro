@@ -71,23 +71,23 @@ export default function Navbar() {
               {/* Subtle glow effect */}
               <div className="absolute inset-0 blur-md opacity-50 bg-nebula-blue rounded-full" />
             </div>
-            <div className="hidden sm:block">
+            <div className="hidden sm:block xl:hidden 2xl:block">
               <h1 className="text-lg font-semibold tracking-tight text-space-50">
                 Silver Spring Observatory
               </h1>
               <p className="text-xs text-space-300 -mt-0.5">CCD Astro-Imaging</p>
             </div>
-            <span className="sm:hidden text-lg font-semibold text-space-50">SSO</span>
+            <span className="sm:hidden xl:inline 2xl:hidden text-lg font-semibold text-space-50">SSO</span>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex lg:items-center lg:gap-1">
+          <nav className="hidden xl:flex xl:items-center xl:gap-0.5">
             {mainNavigation.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 className={`
-                  px-3 py-2 text-sm font-medium rounded-md transition-colors
+                  whitespace-nowrap px-2 py-2 text-sm font-medium rounded-md transition-colors
                   ${isActive(item.href)
                     ? 'text-nebula-blue bg-space-800'
                     : 'text-space-200 hover:text-space-50 hover:bg-space-800/50'
@@ -106,7 +106,7 @@ export default function Navbar() {
                 key={item.href}
                 href={item.href}
                 className={`
-                  px-3 py-2 text-sm font-medium rounded-md transition-colors
+                  whitespace-nowrap px-2 py-2 text-sm font-medium rounded-md transition-colors
                   ${isActive(item.href)
                     ? 'text-nebula-blue bg-space-800'
                     : 'text-space-300 hover:text-space-50 hover:bg-space-800/50'
@@ -124,7 +124,7 @@ export default function Navbar() {
                 <Link
                   href="/admin"
                   className={`
-                    px-3 py-2 text-sm font-medium rounded-md transition-colors flex items-center gap-1.5
+                    whitespace-nowrap px-2 py-2 text-sm font-medium rounded-md transition-colors flex items-center gap-1.5
                     ${isActive('/admin')
                       ? 'text-star-warm bg-space-800'
                       : 'text-star-warm/80 hover:text-star-warm hover:bg-space-800/50'
@@ -144,7 +144,7 @@ export default function Navbar() {
           {/* Mobile menu button */}
           <button
             type="button"
-            className="lg:hidden p-2 rounded-md text-space-200 hover:text-space-50 hover:bg-space-800"
+            className="xl:hidden p-2 rounded-md text-space-200 hover:text-space-50 hover:bg-space-800"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-expanded={mobileMenuOpen}
             aria-label="Toggle navigation menu"
@@ -176,7 +176,7 @@ export default function Navbar() {
 
       {/* Mobile Navigation */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-space-700/50 bg-space-900/95 backdrop-blur-heavy">
+        <div className="xl:hidden border-t border-space-700/50 bg-space-900/95 backdrop-blur-heavy">
           <div className="px-4 py-3 space-y-1">
             {/* Main Navigation */}
             <div className="mb-2">

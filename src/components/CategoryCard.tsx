@@ -23,6 +23,7 @@ const categoryImages: Record<string, string> = {
   'asteroids': '/images/asteroids/20051124_Fixed1a.jpg',
   'minor-planets': '/images/asteroids/Moving.jpg',
   'exoplanets': '/images/exoplanets/HD189733.jpg',
+  'oklahoma': '/images/oklahoma/M42_TAS.jpg',
 };
 
 // Sophisticated space-themed color palette
@@ -76,6 +77,12 @@ const categoryAccents: Record<string, { border: string; text: string; arrow: str
     border: 'border-sky-400/40 sm:border-space-700/50 group-hover:border-sky-400/60', 
     text: 'text-sky-300 sm:text-white sm:group-hover:text-sky-300',
     arrow: 'text-sky-400 sm:text-space-300 sm:group-hover:text-sky-300'
+  },
+  'oklahoma': { 
+    // Teal - the newest observatory
+    border: 'border-teal-400/40 sm:border-space-700/50 group-hover:border-teal-400/60', 
+    text: 'text-teal-300 sm:text-white sm:group-hover:text-teal-300',
+    arrow: 'text-teal-400 sm:text-space-300 sm:group-hover:text-teal-300'
   },
 };
 

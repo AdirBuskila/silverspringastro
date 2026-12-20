@@ -782,6 +782,48 @@ export const images: AstronomyImage[] = ([
     imagePath: '/images/exoplanets/HD17156b_2.jpg',
     thumbnailPath: '/images/exoplanets/HD17156b_2.jpg',
   },
+
+  // === OKLAHOMA OBSERVATORY (TAS dark site, Caddo, OK) ===
+  {
+    id: 'ok-m42-tas',
+    designation: 'M42',
+    name: 'Orion Nebula',
+    category: 'oklahoma',
+    observatory: 'TAS',
+    description: 'The Orion Nebula, one of the first images from the new Oklahoma observatory, taken remotely.',
+    imagePath: '/images/oklahoma/M42_TAS.jpg',
+    thumbnailPath: '/images/oklahoma/M42_TAS.jpg',
+  },
+  {
+    id: 'ok-m15-tas',
+    designation: 'M15',
+    name: 'Globular Cluster in Pegasus',
+    category: 'oklahoma',
+    observatory: 'TAS',
+    description: 'The globular cluster M15, taken remotely from the new Oklahoma observatory.',
+    imagePath: '/images/oklahoma/M15_TAS.jpg',
+    thumbnailPath: '/images/oklahoma/M15_TAS.jpg',
+  },
+  {
+    id: 'ok-ngc507-tas',
+    designation: 'NGC 507',
+    name: 'NGC 507 Galaxy Group',
+    category: 'oklahoma',
+    observatory: 'TAS',
+    description: 'The NGC 507 group of galaxies in Pisces, taken remotely from the new Oklahoma observatory.',
+    imagePath: '/images/oklahoma/NGC507_TAS.jpg',
+    thumbnailPath: '/images/oklahoma/NGC507_TAS.jpg',
+  },
+  {
+    id: 'ok-faint-galaxies-tas',
+    designation: 'PGC 213291 & PGC 1107120',
+    name: 'Faint Galaxies',
+    category: 'oklahoma',
+    observatory: 'TAS',
+    description: 'Two faint galaxies picked out by the new Oklahoma telescope: PGC 213291 (magnitude 16.89, about 457 million light-years away) and PGC 1107120 (magnitude 17.88).',
+    imagePath: '/images/oklahoma/PGC213291_PGC1107120_TAS.jpg',
+    thumbnailPath: '/images/oklahoma/PGC213291_PGC1107120_TAS.jpg',
+  },
 ] satisfies AstronomyImage[]).map(attachCaptureDetails);
 
 // Attach acquisition details recovered from the original per-image pages

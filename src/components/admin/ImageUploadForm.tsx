@@ -208,7 +208,11 @@ export default function ImageUploadForm({ builtInPhotos, onSuccess }: ImageUploa
         <select
           id="destination"
           value={destination}
-          onChange={(e) => setDestination(e.target.value)}
+          onChange={(e) => {
+            setDestination(e.target.value);
+            // Everything in the Oklahoma section comes from the TAS dark site.
+            if (e.target.value === 'oklahoma') update({ observatory: 'TAS' });
+          }}
           className={INPUT_CLASS}
         >
           <optgroup label="Astronomy">

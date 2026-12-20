@@ -63,6 +63,13 @@ export const categories: CategoryInfo[] = [
     description: 'Exoplanet transit observations and related data. Detecting planets around other stars through photometric measurements.',
     heroImage: '/images/exoplanets/WASP1.jpg',
   },
+  {
+    slug: 'oklahoma',
+    title: 'Oklahoma Observatory',
+    pluralTitle: 'Oklahoma Observatory',
+    description: 'Images from our newest observatory at the Texas Astronomical Society dark site in Caddo, Oklahoma, taken remotely from home.',
+    heroImage: '/images/oklahoma/M42_TAS.jpg',
+  },
 ];
 
 export function getCategoryBySlug(slug: string): CategoryInfo | undefined {
