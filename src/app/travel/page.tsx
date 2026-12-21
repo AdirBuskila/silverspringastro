@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: 'Family photos, high school and Cornell memories, home movies, and travel photos from Israel, Australia, Europe, and more.',
 };
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 /**
  * Travel Photos Page

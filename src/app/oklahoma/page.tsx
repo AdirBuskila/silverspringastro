@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   description: category.description,
 };
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 /**
  * Oklahoma Observatory Gallery Page

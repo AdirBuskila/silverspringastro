@@ -14,6 +14,7 @@ import {
   toPhotoSettings,
 } from '@/lib/photoSettings';
 import { storagePathFromUrl } from '@/lib/prepareUpload';
+import { REFRESH_DELAYED, refreshSite } from './refreshSite';
 import { fetchUploadedPhotos } from './uploadedPhotos';
 
 type Visibility = 'all' | 'showing' | 'removed';
@@ -95,7 +96,9 @@ export default function PhotoManager({ builtInPhotos }: { builtInPhotos: Managed
       console.error('Could not save photo setting:', error);
       setSettings(previous);
       setActionError(`Sorry, "${photo.title}" could not be changed. Please try again.`);
+      return;
     }
+    if (!(await refreshSite())) setActionError(REFRESH_DELAYED);
   };
 
   const deleteForever = async (photo: ManagedPhoto) => {
@@ -119,6 +122,7 @@ export default function PhotoManager({ builtInPhotos }: { builtInPhotos: Managed
     if (cleanup.error) console.error('Could not remove photo setting:', cleanup.error);
 
     setUploads((current) => current.filter((p) => p.id !== photo.id));
+    if (!(await refreshSite())) setActionError(REFRESH_DELAYED);
   };
 
   if (status === 'loading') {

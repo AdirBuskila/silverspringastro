@@ -4,13 +4,16 @@
  * Combines static images (from original site) with dynamically uploaded images (from Supabase),
  * and applies the admin's hide/show and home page choices from the photo_settings table.
  *
- * If Supabase can't be reached the site still renders from the static data. Hidden built-in
- * photos would reappear during such an outage, so anything that must never be shown should
- * also be removed from the static data.
+ * Pages are cached and rebuilt hourly, or at once when an admin changes something. If Supabase
+ * can't be reached during the hourly rebuild, the last good page stays up. Right after an admin
+ * change there is no saved page to fall back on, so an outage then shows an error until Supabase
+ * is back. If it can't be reached while the site is being deployed, pages use the static data and
+ * hidden built-in photos reappear, so anything that must never be shown should also be removed
+ * from the static data.
  */
 
 import { cache } from 'react';
-import { createClient } from '@/lib/supabase/server';
+import { createPublicClient } from '@/lib/supabase/public';
 import { images as staticImages } from '@/data/images';
 import { travelPhotos as staticTravelPhotos } from '@/data/travel';
 import { familyVideos as staticFamilyVideos, FamilyVideo } from '@/data/familyVideos';
@@ -81,41 +84,32 @@ function dbTravelToTravelPhoto(dbPhoto: DBTravelPhoto): TravelPhoto {
   };
 }
 
+/** Static data during a deploy; otherwise an error, which makes Next.js keep the last good page. */
+function whenUnavailable<T>(what: string, error: unknown, fallback: T): T {
+  console.error(`Error fetching ${what} from Supabase:`, error);
+  if (process.env.NEXT_PHASE === 'phase-production-build') return fallback;
+  throw new Error(`Could not load ${what}`);
+}
+
 // Each loader below runs once per page render, however many times it's called.
 
 const getPhotoSettings = cache(async (): Promise<PhotoSettings> => {
-  try {
-    const supabase = await createClient();
-    const { data, error } = await supabase.from('photo_settings').select('photo_id, hidden, featured');
-    if (error) {
-      console.error('Error fetching photo settings from Supabase:', error);
-      return toPhotoSettings([]);
-    }
-    return toPhotoSettings(data as PhotoSetting[]);
-  } catch (error) {
-    console.error('Error connecting to Supabase:', error);
-    return toPhotoSettings([]);
-  }
+  const supabase = createPublicClient();
+  const { data, error } = await supabase.from('photo_settings').select('photo_id, hidden, featured');
+  if (error) return whenUnavailable('photo settings', error, toPhotoSettings([]));
+  return toPhotoSettings(data as PhotoSetting[]);
 });
 
 /** Every astronomy image, uploads first (newest first), before hide/show is applied. */
 const getEveryImage = cache(async (): Promise<AstronomyImage[]> => {
-  try {
-    const supabase = await createClient();
-    const { data, error } = await supabase
-      .from('images')
-      .select('*')
-      .order('created_at', { ascending: false });
+  const supabase = createPublicClient();
+  const { data, error } = await supabase
+    .from('images')
+    .select('*')
+    .order('created_at', { ascending: false });
 
-    if (error) {
-      console.error('Error fetching images from Supabase:', error);
-      return staticImages;
-    }
-    return [...(data || []).map(dbImageToAstronomyImage), ...staticImages];
-  } catch (error) {
-    console.error('Error connecting to Supabase:', error);
-    return staticImages;
-  }
+  if (error) return whenUnavailable('images', error, staticImages);
+  return [...(data || []).map(dbImageToAstronomyImage), ...staticImages];
 });
 
 /**
@@ -156,22 +150,14 @@ export async function getCategoryImageCount(category: string): Promise<number> {
 }
 
 const getEveryTravelPhoto = cache(async (): Promise<TravelPhoto[]> => {
-  try {
-    const supabase = await createClient();
-    const { data, error } = await supabase
-      .from('travel_photos')
-      .select('*')
-      .order('created_at', { ascending: false });
+  const supabase = createPublicClient();
+  const { data, error } = await supabase
+    .from('travel_photos')
+    .select('*')
+    .order('created_at', { ascending: false });
 
-    if (error) {
-      console.error('Error fetching travel photos from Supabase:', error);
-      return staticTravelPhotos;
-    }
-    return [...(data || []).map(dbTravelToTravelPhoto), ...staticTravelPhotos];
-  } catch (error) {
-    console.error('Error connecting to Supabase:', error);
-    return staticTravelPhotos;
-  }
+  if (error) return whenUnavailable('travel photos', error, staticTravelPhotos);
+  return [...(data || []).map(dbTravelToTravelPhoto), ...staticTravelPhotos];
 });
 
 /**

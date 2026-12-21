@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 // Revalidate every 60 seconds to pick up new uploads
-export const revalidate = 60;
+export const revalidate = 3600;
 
 /**
  * Galaxies Gallery Page

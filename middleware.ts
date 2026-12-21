@@ -5,17 +5,7 @@ export async function middleware(request: NextRequest) {
   return await updateSession(request);
 }
 
+// Only the admin area needs a session. Public pages are served from the cache.
 export const config = {
-  matcher: [
-    /*
-     * Match all request paths except for the ones starting with:
-     * - _next/static (static files)
-     * - _next/image (image optimization files)
-     * - favicon.ico (favicon file)
-     * - images (public images)
-     * - spacekit (3D viewer assets)
-     */
-    '/((?!_next/static|_next/image|favicon.ico|images|spacekit|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
-  ],
+  matcher: ['/admin/:path*'],
 };
-

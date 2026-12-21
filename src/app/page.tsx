@@ -18,7 +18,7 @@ const texasObservatoryImages = [
   { src: '/images/observatories/Ken.jpg', alt: 'Ken at Texas Dark Site' },
 ];
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 /**
  * Homepage

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { ASTRONOMY_SECTIONS, ManagedPhoto } from '@/lib/photoCatalog';
 import { prepareUpload } from '@/lib/prepareUpload';
+import { REFRESH_DELAYED, refreshSite } from './refreshSite';
 import { fetchUploadedPhotos } from './uploadedPhotos';
 
 const OBSERVATORIES = [
@@ -153,7 +154,8 @@ export default function ImageUploadForm({ builtInPhotos, onSuccess }: ImageUploa
         setUploadedAlbums((current) => [...current, albumName]);
         setAlbum(albumName);
       }
-      setMessage({ ok: true, text: `"${details.title.trim()}" is now on the website.` });
+      const live = await refreshSite();
+      setMessage({ ok: true, text: live ? `"${details.title.trim()}" is now on the website.` : REFRESH_DELAYED });
       setDetails(EMPTY_DETAILS);
       setFile(null);
       setPreview(null);

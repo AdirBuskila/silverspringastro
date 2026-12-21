@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   description: category.description,
 };
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 const frameCount = recoveryNights.reduce((sum, night) => sum + night.frames.length, 0);
 
