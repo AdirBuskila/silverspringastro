@@ -61,7 +61,7 @@ export default function TravelCategoryFilter({ albums, allPhotos }: TravelCatego
   return (
     <div className="space-y-8">
       {/* Category Filter Navigation */}
-      <div className="sticky top-20 z-30 py-4 bg-space-950/80 backdrop-blur-lg border-b border-space-800">
+      <div className="py-4 border-b border-space-800">
         <div className="flex flex-wrap gap-2">
           {/* All Photos Button */}
           <button
